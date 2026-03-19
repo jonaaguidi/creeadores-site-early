@@ -5,7 +5,6 @@ import Link from "next/link"
 import { Logo } from "@/components/logo"
 import { TikTokIcon } from "@/components/ui/tiktok-icon"
 import { useLanguage } from "@/components/language-provider"
-import { appLink } from "@/lib/links"
 
 const socials = [
   { icon: Instagram, href: "#", label: "Instagram" },
@@ -34,25 +33,7 @@ export function LandingFooter() {
             </p>
           </div>
 
-          {/* Nav links */}
-          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
-            {dictionary.home.nav.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href.startsWith("#") ? link.href : appLink(link.href)}
-                className="group relative text-white/60 hover:text-white transition-colors pb-1 text-[12px] sm:text-[13px]"
-                style={{ fontWeight: 500 }}
-              >
-                {link.label}
-                <span
-                  className="absolute bottom-0 left-1/2 h-[2px] w-0 group-hover:w-full group-hover:left-0 transition-all duration-300 rounded-full"
-                  style={{ background: "linear-gradient(90deg, rgba(255,255,255,0.8), rgba(255,255,255,0.4))" }}
-                />
-              </a>
-            ))}
-          </div>
-
-          {/* Social icons */}
+{/* Social icons */}
           <div className="flex items-center gap-3">
             {socials.map((social) => {
               const Icon = social.icon

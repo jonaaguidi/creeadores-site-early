@@ -5,8 +5,6 @@ import { Building2, ChevronDown, Handshake, UserRound } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { useLanguage } from "@/components/language-provider"
 import { appLink } from "@/lib/links"
-import { HowItWorks } from "@/components/landing/how-it-works"
-import { Pricing } from "@/components/landing/pricing"
 import { LandingFooter } from "@/components/landing/landing-footer"
 import RotatingText from "@/components/ui/rotating-text"
 import { HeroCarousel } from "@/components/landing/hero-carousel"
@@ -30,24 +28,7 @@ function LandingHeader() {
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-8 lg:px-16 py-4 sm:py-[22px] relative">
         <Logo href="/" variant="white" className="h-[22px] flex-shrink-0" />
 
-        <div className="hidden min-[1180px]:flex items-center gap-6">
-          {nav.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href.startsWith("#") ? link.href : appLink(link.href)}
-              className="group relative text-white/70 hover:text-white transition-colors pb-1"
-              style={{ fontSize: "14px", fontWeight: 500 }}
-            >
-              {link.label}
-              <span
-                className="absolute bottom-0 left-1/2 h-[2px] w-0 group-hover:w-full group-hover:left-0 transition-all duration-300 rounded-full"
-                style={{ background: "linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.5))" }}
-              />
-            </a>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-5">
+<div className="flex items-center gap-5">
           <a
             href={appLink("/users/login")}
             className="hidden sm:block text-white/70 hover:text-white transition-colors"
@@ -259,11 +240,6 @@ export default function HomePage() {
 
 
 
-      {/* How It Works */}
-      <HowItWorks />
-
-      {/* Reputation */}
-      <Pricing />
 
       {/* Footer */}
       <LandingFooter />
